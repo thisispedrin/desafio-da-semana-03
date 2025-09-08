@@ -1,0 +1,74 @@
+* {
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: rgb(241, 37, 37);
+    min-height: 100vh;
+    font-family: sans-serif;
+}
+
+div {
+    background-color: rgb(240, 237, 79);
+    padding: 15px;
+    max-width: 100%;
+    margin: 30px auto;
+    border-radius: 10px;
+}
+
+button {
+    background-color: rgba(12, 73, 27, 0.808);
+    color: antiquewhite;
+    border: none;
+    font-size: 17px;
+    padding: 8px 12px;
+    margin: 5px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+input {
+    background-color: rgb(255, 255, 255);
+    border: 2px black solid;
+    font-size: 17px;
+    border-radius: 10px;
+    padding: 5px 10px;
+    width: 60%;
+    margin-right: 10px;
+}
+
+h1 {
+    background-color: paleturquoise;
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+ul {
+    background-color: rgb(150, 223, 245);
+    list-style: none;
+    padding: 10px;
+    margin-top: 15px;
+    border-radius: 10px;
+    max-height: 300px;
+    overflow-y: auto;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    max-width: 100%;
+}
+
+li {
+    padding: 5px;
+    font-size: 18px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+body.white {
+    background-color: rgb(30, 238, 238);
+}
+
+div.white {
+    background-color: rgb(16, 175, 122);
+}

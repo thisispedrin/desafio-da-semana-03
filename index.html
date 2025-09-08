@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Tarefas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div>    
+    <h1>Lista de Tarefas</h1>   
+    <ul></ul>
+    <input id="tarefaInput" placeholder="Escreva sua tarefa">
+    <button onclick="colocar()">Adicionar</button>
+    <button onclick="tirar()">Remover Última</button>
+    <button onclick="limpar()">Limpar Tudo</button>
+    <button onclick="tema()">\(-o-)/</button>
+</div>
+
+<script>
+
+    let temaAtivo = false; 
+    let tarefas = ["(^~^)", "(o-?)"];
+
+    const tarefasTemaClaro = ["(#~o)", "(o-?)","..."];
+    const tarefasTemaEscuro = ["(^~^)", "(o-o)","ebaaaa"];
+
+    const input = document.getElementById("tarefaInput");
+    const ul = document.querySelector("ul");
+    const body = document.querySelector("body");
+    const div = document.querySelector("div");
+
+    function tema() {
+        body.classList.toggle("white");
+        div.classList.toggle("white");
+
+        temaAtivo = !temaAtivo;
+        tarefas = temaAtivo ? [...tarefasTemaClaro] : [...tarefasTemaEscuro];
+
+        tela();
+    }
+
+    function colocar() {
+        const tarefa = input.value.trim();
+
+        if (!tarefa) {
+            alert("Escreva uma tarefa para adicionar");
+            return;
+        } else if (tarefa.length <= 2) {
+            alert("A tarefa precisa ter mais que duas letras");
+            return;
+        }
+
+        tarefas.push(tarefa);
+        input.value = "";
+        tela();
+    }
+
+    function tirar() {
+        if (tarefas.length > 0) {
+            tarefas.pop();
+            tela();
+        } else {
+            alert("Não há tarefas para remover.");
+        }
+    }
+
+    function limpar() {
+        if (tarefas.length === 0) {
+            alert("A lista já está vazia!");
+            return;
+        }
+
+        const confirmar = confirm("Tem certeza que deseja apagar todas as tarefas?");
+        if (confirmar) {
+            tarefas.length = 0;
+            tela();
+        }
+    }
+
+    function tela() {
+        ul.innerHTML = "";
+
+        if (tarefas.length === 4) {
+            alert("Não vai esquecer de fazer né?");
+        }
+
+        tarefas.forEach(function (tarefa, index) {
+            const li = document.createElement("li");
+            li.innerText = `${index + 1}. ${tarefa}`;
+            ul.appendChild(li);
+        });
+    }
+    input.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        colocar(); 
+    }
+});
+
+
+    tela();
+</script>
+
+</body>
+</html>
